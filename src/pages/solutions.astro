@@ -13,18 +13,18 @@ const segments = [
   {
     id: 'colo',
     tab: 'Colocation',
-    title: 'Evidence for every room you sell',
+    title: 'Colocation DCIM: evidence for every room you sell',
     lead: 'Tenants ask what happened in their room. Answer with the record, not with a recollection.',
     rows: [
-      { icon: 'power', title: 'Power evidence per room', text: 'The power each room draws, hour by hour, set against what it was sold.' },
-      { icon: 'thermal', title: 'Thermal evidence per room', text: 'Inlet temperatures against the agreed band, with the history to back them.' },
-      { icon: 'file', title: 'Incident history', text: 'Each incident keeps its cause and its timeline, ready for the review with the tenant.' },
+      { icon: 'power', title: 'Per-room power monitoring', text: 'The power each room draws, hour by hour, set against what it was sold, so tenant power reporting rests on measured data.' },
+      { icon: 'thermal', title: 'Inlet temperature monitoring', text: 'Inlet temperatures against the agreed band, with the history to back them.' },
+      { icon: 'file', title: 'Data center incident history', text: 'Each incident keeps its cause and its timeline, ready for the review with the tenant.' },
     ],
   },
   {
     id: 'ent',
     tab: 'Enterprise',
-    title: 'IT and facilities in one console',
+    title: 'Enterprise data center management: IT and facilities in one console',
     lead: 'Two teams, two sets of tools and one building. Give both teams the same picture.',
     rows: [
       { icon: 'users', title: 'One view for both teams', text: 'The server team and the facilities team look at the same alarm, on the same page.' },
@@ -35,12 +35,12 @@ const segments = [
   {
     id: 'edge',
     tab: 'Edge and multi-site',
-    title: 'Many small sites, one place to look',
-    lead: 'A room with six racks deserves the same attention as a hall with six hundred.',
+    title: 'Edge and multi-site data center monitoring from one place',
+    lead: 'A room with six racks deserves the same attention as a hall with six hundred, whether you run two sites or two hundred.',
     rows: [
-      { icon: 'map', title: 'World map', text: 'Every site on one map with its state, plus weather and hazard overlays.' },
+      { icon: 'map', title: 'World map of every site', text: 'Every site on one map with its state, plus weather and hazard overlays.' },
       { icon: 'search', title: 'A collector at each site', text: 'Devices are read locally. If the link drops, the collector keeps its readings on disk and sends them when it returns.' },
-      { icon: 'layers', title: 'The same model everywhere', text: 'An edge room and a main hall use the same pages, the same rules and the same alarm handling.' },
+      { icon: 'layers', title: 'The same DCIM model everywhere', text: 'An edge data center and a main hall use the same pages, the same rules and the same alarm handling.' },
     ],
   },
 ];
@@ -88,11 +88,11 @@ const dots = [];
 for (let r = 0; r < 9; r++) for (let c = 0; c < 26; c++) dots.push({ x: 14 + c * 15, y: 16 + r * 15, on: Math.abs(Math.sin(r * 2.1 + c * 0.9) + Math.cos(c * 0.45 - r)) > 0.55 });
 
 const roles = [
-  { icon: 'power', role: 'Facility manager', q: 'Which train is carrying the load, and what happens if it trips?', href: '/platform/power/', link: 'Power and capacity' },
-  { icon: 'bell', role: 'DC operations', q: 'Which of these 700 alarms is the cause?', href: '/platform/alarms/', link: 'Alarms and incidents' },
-  { icon: 'chart', role: 'Capacity planner', q: 'What runs out first: power, cooling, space or ports?', href: '/platform/power/', link: 'Capacity and headroom' },
-  { icon: 'link', role: 'Network engineer', q: 'What is on the other end of this port, and what depends on it?', href: '/platform/visualization/', link: 'Network map and trace' },
-  { icon: 'drop', role: 'Sustainability lead', q: 'What is our PUE, site by site, hour by hour?', href: '/platform/thermal/', link: 'Thermal and cooling' },
+  { icon: 'power', role: 'Facility manager', q: 'Which train is carrying the load, and what happens if it trips?', href: '/platform/power/', link: 'Power chain monitoring and capacity' },
+  { icon: 'bell', role: 'DC operations', q: 'Which of these 700 alarms is the cause?', href: '/platform/alarms/', link: 'Data center alarm and incident management' },
+  { icon: 'chart', role: 'Capacity planner', q: 'What runs out first: power, cooling, space or ports?', href: '/platform/power/', link: 'Data center capacity planning' },
+  { icon: 'link', role: 'Network engineer', q: 'What is on the other end of this port, and what depends on it?', href: '/platform/visualization/', link: 'Data center network mapping and trace' },
+  { icon: 'drop', role: 'Sustainability lead', q: 'What is our PUE, site by site, hour by hour?', href: '/platform/thermal/', link: 'PUE, thermal and cooling monitoring' },
 ];
 
 const indicators = [
@@ -101,25 +101,26 @@ const indicators = [
 
 const shared = [
   { icon: 'shield', title: 'Self-hosted', text: 'The platform and its collectors run on your own infrastructure, and your telemetry stays there.' },
-  { icon: 'layers', title: 'One telemetry model', text: 'White space and gray space in the same console: IT equipment, the power chain and the cooling plant.' },
+  { icon: 'layers', title: 'One telemetry model', text: 'White space and gray space in the same DCIM console: IT equipment, the power chain and the cooling plant.' },
   { icon: 'flag', title: 'Early access', text: 'We are onboarding a small number of design partners, one site at a time, with our engineers alongside.' },
 ];
 ---
 
 <Base
-  title="DCIM for Colocation, Enterprise, Multi-site"
-  description="How colocation providers, enterprise teams and multi-site operators use SpectraDCIM DCIM software, and the question it answers for each role."
+  title="DCIM Software for Colocation, Enterprise and Edge Data Centers"
+  description="Self-hosted DCIM software for colocation, enterprise and multi-site data centers: power and thermal monitoring, capacity planning, alarm management and PUE reporting for the EU Energy Efficiency Directive."
 >
-  <PageHero slot="hero" pill="Solutions" title="Built for the people who run the building.">
-    Different sites and different jobs, one model of the building underneath. Pick the kind of site you run, then the
-    question you are asked most.
+  <PageHero slot="hero" pill="Solutions" title="DCIM software built for the people who run the building.">
+    Data center infrastructure management for colocation, enterprise and edge sites: one model of the building
+    underneath, covering power, cooling, capacity and alarms. Pick the kind of site you run, then the question you
+    are asked most.
     <Shot slot="visual" name="building" alt="The whole building in 3-D, every level" />
   </PageHero>
 
   <!-- segments -->
   <section class="section">
     <div class="wrap" data-tabs>
-      <SectionHead pill="By site type" title="What kind of site do you run?" center />
+      <SectionHead pill="By site type" title="Which kind of data center do you run?" center />
       <div class="tabs" role="tablist" aria-label="Site type" data-anim="up">
         {
           segments.map((s) => (
@@ -174,8 +175,9 @@ const shared = [
   <section class="section pbg">
     <Backdrop view="building" />
     <div class="wrap">
-      <SectionHead pill="By role" title="The question you are asked most">
-        Each role comes to the console with a different question. Start from yours.
+      <SectionHead pill="By role" title="DCIM for every role: the question you are asked most">
+        Facility managers, DC operations, capacity planners, network engineers and sustainability leads each come to the
+        console with a different question. Start from yours.
       </SectionHead>
       <div class="grid grid-3">
         {
@@ -211,13 +213,13 @@ const shared = [
   <section class="section">
     <div class="wrap split">
       <div>
-        <SectionHead pill="Sustainability reporting" title="What you can report from it today">
-          Under the EU Energy Efficiency Directive, sites with 500 kW or more of installed IT power report their energy
-          performance every year, and PUE is the figure it starts from.
+        <SectionHead pill="Sustainability reporting" title="Data center PUE monitoring and EED reporting">
+          Under the EU Energy Efficiency Directive (EED), data centers with 500 kW or more of installed IT power report
+          their energy performance every year, and PUE (power usage effectiveness) is the figure it starts from.
         </SectionHead>
         <p data-anim="up">
-          SpectraDCIM measures PUE for each site, hour by hour, and keeps the trend behind it, so the figure you report
-          has its history attached.
+          SpectraDCIM measures PUE for each site, hour by hour, and keeps the trend behind it, so the figure in your data
+          center energy reporting has its history attached.
         </p>
         <ul class="ind">
           {
@@ -233,7 +235,7 @@ const shared = [
         <p class="src" data-anim="up">Reporting duty: EU Energy Efficiency Directive, data center reporting scheme.</p>
       </div>
       <div class="card card--grid pue" data-anim="up-block">
-        <Shot name="power-pue" alt="PUE across the estate over seven days" />
+        <Shot name="power-pue" alt="Data center PUE monitoring across the estate over seven days" />
         <p class="pue__note">Illustrative values.</p>
       </div>
     </div>
@@ -243,7 +245,7 @@ const shared = [
   <section class="section pbg">
     <Backdrop view="worldpue" />
     <div class="wrap">
-      <SectionHead pill="Common ground" title="The same for every site" center />
+      <SectionHead pill="Common ground" title="A self-hosted DCIM, the same for every site" center />
       <div class="grid grid-3">
         {
           shared.map((s) => (
