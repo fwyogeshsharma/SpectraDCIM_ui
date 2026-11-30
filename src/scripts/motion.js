@@ -136,6 +136,8 @@ document.querySelectorAll('[data-tabs]').forEach((root) => {
    With neither set, the form says plainly that nothing was sent. */
 const FORM_ENDPOINT = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 const FORM_KEY = import.meta.env.PUBLIC_FORM_KEY || '';
+// Google Apps Script web app that appends one row per submission to the leads sheet (see docs/google-sheet-leads.md).
+const SHEET_ENDPOINT = import.meta.env.PUBLIC_SHEET_ENDPOINT || '';
 const FORM_TEXT = {
   off: 'This form is not connected to a mailbox yet, so nothing was sent.',
   ok: 'Thank you. Your message has been sent, and we will reply by email.',
@@ -175,6 +177,15 @@ document.querySelectorAll('form[data-demo-form]').forEach((form) => {
     if (FORM_KEY) body.access_key = FORM_KEY;
 
     if (button) button.disabled = true;
+    // One sheet row per click, sent in parallel with the email. Failure here never blocks the email.
+    if (SHEET_ENDPOINT) {
+      fetch(SHEET_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ...data, form: name, page: location.pathname, submitted_at: new Date().toISOString() }),
+      }).catch(() => {});
+    }
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: 'POST',
